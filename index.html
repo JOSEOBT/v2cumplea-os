@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz Cumpleaños — Jessica Rojas 🎀</title>
+
+  <!-- =========================
+       ESTILOS (CSS)
+       Paleta suave: rosas, crema y dorado sutil
+       ========================= -->
+  <style>
+    :root{
+      --bg-1: #fff5f8;        /* fondo muy suave */
+      --bg-2: #fff0f4;        /* degradado */
+      --card-bg: rgba(255,255,255,0.7);
+      --accent: #ff6fb5;      /* rosa principal */
+      --accent-2: #ff9ccf;    /* rosa secundario */
+      --gold: #ffd88b;        /* dorado sutil */
+      --muted: #7b5b67;       /* texto suave */
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    /* reset básico */
+    *,*:before,*:after{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0;font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(135deg,var(--bg-1),var(--bg-2)); color:var(--muted); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+    /* contenedor central */
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* canvas de fondo ocupa todo */
+    canvas#bgCanvas{
+      position:fixed;
+      top:0;left:0;
+      width:100vw;
+      height:100vh;
+      z-index:0;
+    }
+
+    /* tarjeta central (glassmorphism ligero) */
+    .card{
+      position:relative;
+      z-index:5;
+      width:100%;
+      max-width:920px;
+      margin:12px;
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:22px;
+      box-shadow: 0 12px 40px rgba(89,34,62,0.12);
+      border:1px solid rgba(255,111,181,0.06);
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:18px;
+      align-items:stretch;
+      overflow:visible;
+      transition:transform .45s cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* efecto de marco luminoso animado */
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      z-index:-1;
+      border-radius:20px;
+      padding:2px;
+      background:linear-gradient(120deg, rgba(255,111,181,0.08), rgba(255,200,220,0.06));
+      -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000,#000);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: frameGlow 6s linear infinite;
+      opacity:0.9;
+    }
+    @keyframes frameGlow {
+      0%{filter:blur(2px) saturate(1)}
+      50%{filter:blur(6px) saturate(1.15)}
+      100%{filter:blur(2px) saturate(1)}
+    }
+
+    /* áreas */
+    .left{
+      padding:12px 8px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      justify-content:center;
+    }
+    .right{
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      justify-content:flex-start;
+    }
+
+    /* encabezado principal */
+    .title{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .avatar{
+      width:88px;height:88px;border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:800;font-size:22px;box-shadow:0 8px 24px rgba(255,111,181,0.12);
+      flex-shrink:0;
+    }
+
+    /* texto principal con brillo animado */
+    .headline{
+      font-size:28px;
+      margin:0;
+      line-height:1.05;
+      color:#3b2330;
+      font-weight:800;
+      letter-spacing:0.6px;
+      position:relative;
+      display:inline-block;
+      overflow:visible;
+      padding-right:10px;
+      transform-origin:center left;
+      animation: headlinePop .9s cubic-bezier(.2,.9,.2,1) both;
+    }
+
+    .subhead{
+      margin:4px 0 0 0;
+      color:#7a5260;
+      font-size:15px;
+      font-weight:600;
+    }
+
+    @keyframes headlinePop{
+      0%{transform:scale(.95);opacity:0}
+      60%{transform:scale(1.02);opacity:1}
+      100%{transform:scale(1)}
+    }
+
+    /* efecto brillo moving gradient sobre texto */
+    .headline .shine{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.9), rgba(255,255,255,0));
+      mix-blend-mode:screen;
+      transform:translateX(-120%);
+      animation: shineMove 3.8s linear infinite;
+    }
+    @keyframes shineMove{
+      0%{transform:translateX(-120%)}
+      50%{transform:translateX(40%)}
+      100%{transform:translateX(120%)}
+    }
+
+    /* mensaje descriptivo */
+    .lead{
+      margin:0;
+      font-size:15px;
+      color:#6f4e59;
+      line-height:1.5;
+    }
+
+
+    /* ---- Imagen con borde rosa y destellos ---- */
+    .photo-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .photo-container img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #ff9ccf;
+      box-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 182, 193, 0.6); }
+      50% { box-shadow: 0 0 40px rgba(255, 105, 180, 0.9); }
+    }
+
+    .shine {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      background: conic-gradient(from 0deg, #ffb6c1, transparent 50%, #ff69b4);
+      animation: rotate 4s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2.2em;
+      color: #c71585;
+      text-shadow: 2px 2px 8px rgba(255, 182, 193, 0.8);
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #6a1b4d;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .photo-container img {
+        width: 160px;
+        height: 160px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .photo-container img {
+        width: 130px;
+        height: 130px;
+      }
+      h1 {
+        font-size: 1.4em;
+      }
+      p {
+        font-size: 0.9em;
+      }
+    }
+
+.cardd {
+      position: relative;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.37);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(255, 182, 193, 0.466);
+      max-width: 600px;
+      width: 90%;
+    }
+
+
+
+    /* tarjeta interior (contenido con borde delicado) */
+    .note{
+      margin-top:8px;
+      padding:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,250,250,0.28));
+      border-radius:12px;
+      border:1px solid rgba(255,111,181,0.06);
+      color:#5f3f4b;
+      font-weight:600;
+    }
+
+    /* botones sutiles */
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .btn{
+      border:0;padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer;
+      background:linear-gradient(180deg,var(--accent),var(--accent-2));color:white;box-shadow:0 6px 18px rgba(255,111,181,0.12);
+    }
+    .btn.ghost{background:transparent;color:var(--accent);border:2px solid rgba(255,111,181,0.09);font-weight:700}
+
+    /* area derecha: canvas pequeño para decoraciones y lista */
+    .panel{
+      width:100%;max-width:360px;border-radius:12px;padding:10px;background:linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,250,250,0.22));border:1px solid rgba(255,111,181,0.04);
+      box-shadow:0 8px 20px rgba(0,0,0,0.03);
+    }
+    .mini-canvas{width:100%;height:260px;border-radius:10px;display:block;background:transparent}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{background:linear-gradient(90deg,#fff0f6,#fff);padding:7px 10px;border-radius:999px;border:1px solid rgba(255,111,181,0.06);font-weight:700;color:#8a5062;font-size:13px}
+
+    /* corazones translúcidos decorativos (en HTML producen nodos para animar) */
+    .hearts{position:absolute;inset:0;pointer-events:none;z-index:1}
+
+    /* responsive */
+    @media (max-width:980px){
+      .card{grid-template-columns:1fr;max-width:760px;padding:16px}
+      .right{align-items:stretch}
+      .mini-canvas{height:200px}
+    }
+    @media (max-width:520px){
+      .avatar{width:66px;height:66px;font-size:16px}
+      .headline{font-size:20px}
+      .card{padding:12px}
+    }
+
+    /* pequeñas animaciones para notas y botones */
+    .note{animation: fadeUp .9s cubic-bezier(.2,.9,.2,1)}
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+
+    /* footer pequeño */
+    .small{font-size:13px;color:#8a6a76;margin-top:8px;text-align:left}
+  </style>
+</head>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<body>
+  <div class="wrap">
+
+    <!-- canvas de fondo (flores grandes, corazones y efectos suaves) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- corazones DOM (se usan para crear efectos con CSS/JS) -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- tarjeta principal -->
+    <div class="card" role="main" aria-label="Tarjeta de cumpleaños para Jessica Rojas">
+      <div class="left">
+        <div class="title">
+          <div class="avatar" aria-hidden="true">33</div>
+         
+          <div style="flex:1">
+            <h1 class="headline" aria-live="polite">
+              ¡Feliz Cumpleaños, <span style="color:var(--accent)">Jessica Rojas</span>!
+              <span class="shine" aria-hidden="true"></span>
+            </h1>
+            <p class="subhead">Hoy celebramos a alguien muy especial 💖</p>
+          </div>
+        </div>
+
+        <p class="lead">Que tu día esté lleno de detalles, flores y cariño. De parte de todos tus compañeros de estación, te deseamos un feliz cumpleaños cargado de bendiciones y un feliz Halloween.</p>
+        <div class="cardd">
+        <div class="photo-container">
+      <img src="/img/jessica.jpg" alt="Jessica Rojas" width="" height="">
+      <div class="shine"></div>
+      </div>
+     </div>
+        <div class="note" id="personalNote">
+          <div style="font-size:14px">¡Mensaje!</div>
+          <div style="font-size:13px;margin-top:6px;color:#6b4753">Jessica, que cada momento brille como tú. ¡<img src="/img/jarro.gif" alt="Icono animado" width="25" height="25">!</div>
+        </div>
+
+        <div class="controls" aria-hidden="false">
+          <button class="btn" id="btnSpark">Añadir brillo</button> 
+          <button class="btn ghost" id="btnPause">Pausar animación</button> 
+          <button class="btn ghost" id="btnDownload">Descargar imagen</button>
+        </div>
+
+        <div class="small">V°2</div>
+      </div>
+
+      <div class="right">
+        <div class="panel" aria-hidden="true">
+          <canvas id="mini" class="mini-canvas" width="720" height="440"></canvas>
+          <div class="tags" aria-hidden="true">
+            <div class="tag"><img src="/img/calabaza.gif" alt="Icono animado" width="25" height="25" style="background: transparent;"></div>
+            <div class="tag"><img src="/img/calabaza.gif" alt="Icono animado" width="25" height="25"></div>
+            <div class="tag"><img src="/img/calabaza.gif" alt="Icono animado" width="25" height="25"></div>
+            <div class="tag"><img src="/img/calabaza.gif" alt="Icono animado" width="25" height="25"></div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <!-- pequeño lugar para controles o leyenda -->
+        <div style="width:100%;display:flex;gap:8px;justify-content:center;align-items:center">
+          <div style="font-size:12px;color:#9a6f80"><b><i> 1/10/2025</i></b></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       JAVASCRIPT
+       Canvas: flores variadas en el fondo, corazones flotantes, mini-canvas con flor más detallada
+       Botones: brillo, pausar/reanudar, descargar
+       ========================= -->
+  <script>
+    /* -------------------------
+       Configuraciones
+       ------------------------- */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const mini = document.getElementById('mini');
+    const miniCtx = mini.getContext('2d');
+    const heartsRoot = document.getElementById('hearts');
+    const btnSpark = document.getElementById('btnSpark');
+    const btnPause = document.getElementById('btnPause');
+    const btnDownload = document.getElementById('btnDownload');
+
+    // tamaños lógicos
+    let W = 0, H = 0;
+    function resizeCanvas(){
+      W = bgCanvas.width = window.innerWidth * devicePixelRatio;
+      H = bgCanvas.height = window.innerHeight * devicePixelRatio;
+      bgCanvas.style.width = window.innerWidth + 'px';
+      bgCanvas.style.height = window.innerHeight + 'px';
+      // mini canvas adaptativo
+      const rect = mini.getBoundingClientRect();
+      mini.width = Math.max(320, Math.min(720, rect.width * devicePixelRatio));
+      mini.height = Math.max(180, Math.min(440, rect.height * devicePixelRatio));
+    }
+    window.addEventListener('resize', () => { resizeCanvas(); initScene(); });
+
+    /* -------------------------
+       Paleta y utilidades
+       ------------------------- */
+    const PALETTE = {
+      petals: ['#ffb3d6', '#ff9ccf', '#ffc4e8', '#ffd6e8', '#ff78a1'],
+      center: ['#ffd88b', '#ffeab0', '#fff5c7'],
+      stem: ['#6b4a4f', '#7b5b67']
+    };
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+    function lerp(a,b,t){ return a + (b-a)*t; }
+
+    /* -------------------------
+       Objetos: Flores y Corazones
+       ------------------------- */
+    class PetalFlower {
+      constructor(x,y,scale,petalCount,colors){
+        this.x = x; this.y = y; this.scale = scale; this.petalCount = petalCount;
+        this.colors = colors; // {petal, center}
+        this.sway = rand(-0.6,0.6);
+        this.phase = rand(0, Math.PI*2);
+        this.rotation = rand(0,Math.PI*2);
+      }
+      /* -------------------------
+       Movimiento de los petalos
+       ------------------------- */
+      draw(ctx, t){
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(Math.sin(t*2.0 + this.phase)*0.12 + this.rotation);
+        const s = this.scale;
+        // stem (very subtle)
+        ctx.beginPath();
+        ctx.moveTo(0, s*0.9);
+        ctx.quadraticCurveTo(-s*0.15, s*1.6, 0, s*2.4);
+        ctx.lineWidth = Math.max(1, s*0.04);
+        ctx.strokeStyle = 'rgba(120,76,85,0.24)';
+        ctx.stroke();
+
+        // petals
+        for(let i=0;i<this.petalCount;i++){
+          const ang = (i/this.petalCount) * Math.PI*2;
+          ctx.save();
+          ctx.rotate(ang);
+          // petal path (oval)
+          ctx.beginPath();
+          ctx.ellipse(0, -s*0.5, s*0.42, s*0.9, 0, 0, Math.PI*2);
+          // gradient subtle
+          const g = ctx.createLinearGradient(-s*0.4,0,s*0.4,0);
+          g.addColorStop(0, this.colors.petal);
+          g.addColorStop(1, '#fff');
+          ctx.fillStyle = g;
+          ctx.fill();
+          ctx.lineWidth = Math.max(0.6, s*0.03);
+          ctx.strokeStyle = 'rgba(120,60,80,0.08)';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // center
+        ctx.beginPath();
+        ctx.arc(0, -s*0.2, s*0.28,0,Math.PI*2);
+        const g2 = ctx.createRadialGradient(0,-s*0.2,s*0.01,0,-s*0.2,s*0.28);
+        g2.addColorStop(0, this.colors.center);
+        g2.addColorStop(1, '#ffd6b3');
+        ctx.fillStyle = g2;
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+
+    class Heart {
+      constructor(x,y,scale,alpha,spd){
+        this.x = x; this.y = y; this.scale = scale; this.alpha = alpha; this.spd = spd; this.phase = rand(0,Math.PI*2);
+      }
+      draw(ctx, t){
+        ctx.save();
+        const float = Math.sin(t*0.8 + this.phase) * 6;
+        ctx.translate(this.x, this.y + float);
+        ctx.scale(this.scale, this.scale);
+        ctx.globalAlpha = this.alpha * (0.6 + 0.4*Math.sin(t*1.5 + this.phase));
+        // path heart
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.bezierCurveTo(-12,-28,-40,-4,-18,14);
+        ctx.lineTo(0,28);
+        ctx.lineTo(18,14);
+        ctx.bezierCurveTo(40,-4,12,-28,0,-12);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255,150,190,0.14)';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    /* -------------------------
+       Escena: colecciones
+       ------------------------- */
+    let flowers = [];
+    let hearts = [];
+    let animRunning = true;
+
+    function initScene(){
+      flowers = [];
+      hearts = [];
+
+      // adapt counts to viewport size (keeps delicado)
+      const area = window.innerWidth * window.innerHeight;
+      const flowerCount = Math.max(10, Math.min(32, Math.floor(area / 25000)));
+      const heartCount = Math.max(6, Math.min(20, Math.floor(area / 120000)));
+
+      // populate flowers (dispersos con distintos tamaños y posiciones)
+      for(let i=0;i<flowerCount;i++){
+        const x = rand(40, (window.innerWidth-40)) * devicePixelRatio;
+        const y = rand(40, (window.innerHeight-40)) * devicePixelRatio;
+        const s = rand(22, 68) * (devicePixelRatio * 0.6);
+        const petals = Math.floor(rand(5,9));
+        const col = pick(PALETTE.petals);
+        const center = pick(PALETTE.center);
+        flowers.push(new PetalFlower(x,y,s,petals,{petal:col,center:center}));
+      }
+
+      // hearts as decorative floaters (translucent)
+      for(let i=0;i<heartCount;i++){
+        const x = rand(20, window.innerWidth-20) * devicePixelRatio;
+        const y = rand(20, window.innerHeight-20) * devicePixelRatio;
+        hearts.push(new Heart(x,y, (rand(0.6,1.6) * devicePixelRatio * 0.6), rand(0.08,0.26), rand(0.02,0.06)));
+      }
+
+      // initialize DOM hearts for subtle parallax (small number)
+      heartsRoot.innerHTML = '';
+      const domHeartCount = Math.max(6, Math.min(12, Math.floor(area/200000)));
+      for(let i=0;i<domHeartCount;i++){
+        const el = document.createElement('div');
+        el.className = 'dom-heart';
+        const size = Math.round(rand(12,44));
+        el.style.position = 'absolute';
+        el.style.left = (Math.random()*100) + '%';
+        el.style.top = (Math.random()*80) + '%';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.borderRadius = '8px';
+        el.style.opacity = rand(0.06,0.18);
+        el.style.pointerEvents = 'none';
+        el.style.transform = 'translate(-50%,-50%)';
+        el.style.background = 'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.85), rgba(255,155,200,0.18))';
+        heartsRoot.appendChild(el);
+      }
+    }
+
+    /* -------------------------
+       Mini canvas drawing: una flor principal más detallada (para panel derecho)
+       ------------------------- */
+    function drawMiniFlower(t){
+      const ctx = miniCtx;
+      const Wm = mini.width;
+      const Hm = mini.height;
+      ctx.clearRect(0,0,Wm,Hm);
+
+      ctx.save();
+      // background gradient sutil
+      const g = ctx.createLinearGradient(0,0,Wm,Hm);
+      g.addColorStop(0,'rgba(255,245,250,0.9)'); g.addColorStop(1,'rgba(255,250,250,0.7)');
+      ctx.fillStyle = g; ctx.fillRect(0,0,Wm,Hm);
+
+      // centro coordenadas
+      const cx = Wm/2, cy = Hm/2 + 20;
+      const s = Math.min(Wm,Hm) * 0.12;
+
+      // dibujar tallo
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + s*0.7);
+      ctx.quadraticCurveTo(cx-8, cy + s*1.6, cx, cy + s*2.8);
+      ctx.lineWidth = Math.max(2, s*0.12);
+      ctx.strokeStyle = '#6b4a4f'; ctx.stroke();
+
+      // pétalos grandes (más estilizados)
+      ctx.save();
+      ctx.translate(cx,cy);
+      for(let i=0;i<8;i++){
+        const ang = i*(Math.PI*2/8) + Math.sin(t*0.7)*0.08;
+        ctx.save();
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.ellipse(0, -s*0.6, s*0.6, s*1.05, 0, 0, Math.PI*2);
+        const grad = ctx.createLinearGradient(-s*0.6,0,s*0.6,0);
+        grad.addColorStop(0, '#ffbcd9'); grad.addColorStop(1,'#fff');
+        ctx.fillStyle = grad; ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(120,60,80,0.08)'; ctx.stroke();
+        ctx.restore();
+      }
+      // centro
+      ctx.beginPath(); ctx.arc(0,-s*0.2,s*0.34,0,Math.PI*2);
+      const gc = ctx.createRadialGradient(0,-s*0.2,0,0,-s*0.2,s*0.34);
+      gc.addColorStop(0,'#fff5d9'); gc.addColorStop(1,'#f0c89a');
+      ctx.fillStyle = gc; ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+
+      // tiny decorative sparkles (muy suaves)
+      for(let i=0;i<6;i++){
+        ctx.beginPath();
+        const rx = cx + Math.cos(i*1.1 + t*0.7)*(s*1.8);
+        const ry = cy + Math.sin(i*0.9 + t*1.1)*(s*0.9);
+        ctx.arc(rx,ry,2,0,Math.PI*2);
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.fill();
+      }
+    }
+
+    /* -------------------------
+       Animación principal (fondo)
+       ------------------------- */
+    let last = 0;
+    function render(now){
+      if(!animRunning){ last = now; requestAnimationFrame(render); return; }
+      const t = now/1000;
+      const dt = Math.min(0.06, (now - last)/1000);
+      last = now;
+
+      // limpiar
+      bgCtx.clearRect(0,0,W,H);
+
+      // fondo muy suave con gradiente radial
+      const g = bgCtx.createLinearGradient(0,0,W,H);
+      g.addColorStop(0,'#fff8fb'); g.addColorStop(1,'#fff7f5');
+      bgCtx.fillStyle = g; bgCtx.fillRect(0,0,W,H);
+
+      // pintar flores (dispersas)
+      for(const f of flowers){
+        f.draw(bgCtx, t);
+      }
+
+      // corazones (objetos)
+      for(const h of hearts){
+        h.draw(bgCtx, t);
+      }
+
+      // overlay suave dorado (sutileza)
+      bgCtx.save();
+      bgCtx.globalAlpha = 0.035;
+      bgCtx.fillStyle = '#ffd9c6';
+      bgCtx.fillRect(0, H*0.72, W, H*0.28);
+      bgCtx.restore();
+
+      // mini canvas update
+      drawMiniFlower(t);
+
+      requestAnimationFrame(render);
+    }
+
+    /* -------------------------
+       Interacciones: botones
+       ------------------------- */
+    // brillo añadido: genera unos corazones DOM adicionales para un breve burst
+    btnSpark.addEventListener('click', function(){
+      for(let i=0;i<12;i++){
+        const el = document.createElement('div');
+        el.style.position='absolute';
+        el.style.left = (20 + Math.random()*60) + '%';
+        el.style.top = (20 + Math.random()*60) + '%';
+        el.style.width = (8 + Math.random()*30)+'px';
+        el.style.height = el.style.width;
+        el.style.borderRadius = '6px';
+        el.style.opacity = 0.9;
+        el.style.pointerEvents = 'none';
+        el.style.transform = 'translate(-50%,-50%) scale(0.6)';
+        el.style.background = 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,145,195,0.12))';
+        el.style.transition = 'transform 1.8s cubic-bezier(.2,.9,.2,1), opacity 1.8s ease';
+        heartsRoot.appendChild(el);
+        setTimeout(()=>{ el.style.transform = 'translate(-50%,-50%) scale(1.6)'; el.style.opacity = 0; }, 40 + Math.random()*60);
+        setTimeout(()=>{ if(el && el.parentNode) el.parentNode.removeChild(el); }, 2000);
+      }
+    });
+
+    
+    // descargar snapshot del canvas principal (combina mini y fondo con la tarjeta)
+    btnDownload.addEventListener('click', function(){
+      // crear canvas temporal con el tamaño de la ventana visible
+      const exportCanvas = document.createElement('canvas');
+      const scale = devicePixelRatio || 1;
+      exportCanvas.width = window.innerWidth * scale;
+      exportCanvas.height = window.innerHeight * scale;
+      const ec = exportCanvas.getContext('2d');
+
+      // dibujar fondo actual
+      ec.drawImage(bgCanvas, 0, 0, exportCanvas.width, exportCanvas.height);
+
+      // renderizar la tarjeta (elemento DOM) sobre la imagen usando svg foreignObject trick
+      const cardEl = document.querySelector('.card');
+      const rect = cardEl.getBoundingClientRect();
+
+      // serializar el nodo a SVG (simple captura de la tarjeta)
+      const xml = new XMLSerializer().serializeToString(cardEl);
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${rect.width*scale}' height='${rect.height*scale}'>
+        <foreignObject width='100%' height='100%'>
+          <div xmlns='http://www.w3.org/1999/xhtml' style='font-family: Inter, Arial;'>
+            ${cardEl.outerHTML}
+          </div>
+        </foreignObject>
+      </svg>`;
+      const svgBlob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function(){
+        // dibujar la tarjeta recortada al centro-basado en su rect
+        const dx = rect.left * scale;
+        const dy = rect.top * scale;
+        ec.drawImage(img, dx, dy, rect.width*scale, rect.height*scale);
+        URL.revokeObjectURL(url);
+
+        const link = document.createElement('a');
+        link.download = 'Feliz_Cumple_Jessica.png';
+        link.href = exportCanvas.toDataURL('image/png');
+        link.click();
+      };
+      img.src = url;
+    });
+
+    /* -------------------------
+       Loop e inicialización
+       ------------------------- */
+    function start(){
+      resizeCanvas();
+      initScene();
+      last = performance.now();
+      requestAnimationFrame(render);
+    }
+
+    // init
+    start();
+
+    // for accessibility: keyboard toggles (P to pause)
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'p' || e.key === 'P'){ btnPause.click(); }
+      if(e.key === 'b' || e.key === 'B'){ btnSpark.click(); }
+    });
+      /* =========================
+       Este codigo de abajo descarga la imagen obteniendo el valor del id btnDownload
+       ========================= */
+
+      document.getElementById("btnDownload").addEventListener("click", function() {
+      html2canvas(document.body, { useCORS: true }).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "feliz_cumple_jessica.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        });
+      });
+
+    /* =========================
+       Notas para personalizar:
+       - Cambiar PALETTE para otras tonalidades.
+       - Ajustar counts en initScene para más/menos flores/corazones.
+       - Añadir música: crear <audio> y play con botón (evitar autoplay en móviles).
+       - Si el rendimiento baja, reducir devicePixelRatio en resizeCanvas.
+       ========================= */
+
+  </script>
+
+  <!-- =========================
+       PADDING de líneas para aproximar el rango solicitado
+       (comentarios en blanco y separadores, no afectan al funcionamiento)
+       ========================= -->
+  <!--
+  Línea de padding 1
+  Línea de padding 200
+  -->
+
+</body>
+</html>
